@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#0F0F1A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center_horizontal">
+
+        <!--  HEADER  -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SECURITE MAISON"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.15"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Controle via ESP32 Wi-Fi"
+            android:textColor="#888888"
+            android:textSize="13sp"
+            android:layout_marginBottom="24dp"/>
+
+        <!--  CARTE STATUT  -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="#1A1A2E"
+            app:cardElevation="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center">
+
+                <View
+                    android:id="@+id/indicateur"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/cercle_vert"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ETAT DU SYSTEME"
+                    android:textColor="#555577"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.2"/>
+
+                <TextView
+                    android:id="@+id/txtStatut"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Connexion..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="6dp"/>
+
+                <TextView
+                    android:id="@+id/txtIP"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IP: ---.---.---.---"
+                    android:textColor="#444466"
+                    android:textSize="12sp"
+                    android:layout_marginTop="8dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- BOUTONS ACTION  -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnArmer"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                android:text="ARMER"
+                android:textSize="15sp"
+                android:textColor="#FFD700"
+                android:textStyle="bold"
+                android:backgroundTint="#1F1A00"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+            <Button
+                android:id="@+id/btnDesarmer"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                android:text="DESARMER"
+                android:textSize="15sp"
+                android:textColor="#00E676"
+                android:textStyle="bold"
+                android:backgroundTint="#001A0A"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+            <Button
+                android:id="@+id/btnOuvrir"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                android:text="OUVRIR PORTE"
+                android:textSize="15sp"
+                android:textColor="#00B0FF"
+                android:textStyle="bold"
+                android:backgroundTint="#001020"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+            <Button
+                android:id="@+id/btnFermer"
+                android:layout_width="0dp"
+                android:layout_height="70dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                android:text="FERMER PORTE"
+                android:textSize="15sp"
+                android:textColor="#FF5252"
+                android:textStyle="bold"
+                android:backgroundTint="#1A0000"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        </GridLayout>
+
+        <!-- ===== CLAVIER CODE PIN ===== -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="#1A1A2E"
+            app:cardElevation="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/txtAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Selectionnez une action"
+                    android:textColor="#888888"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:id="@+id/txtCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="- - - -"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="#0D0D1A"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Rangée 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <Button android:id="@+id/key1"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="1"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key2"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="2"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key3"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="3"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                </LinearLayout>
+
+                <!-- Rangée 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <Button android:id="@+id/key4"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="4"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key5"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="5"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key6"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="6"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                </LinearLayout>
+
+                <!-- Rangée 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <Button android:id="@+id/key7"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="7"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key8"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="8"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key9"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="9"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                </LinearLayout>
+
+                <!-- Rangée 4 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button android:id="@+id/keyEffacer"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="EFFACER"
+                        android:textColor="#FF5252" android:textSize="13sp"
+                        android:backgroundTint="#1A0000" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/key0"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="0"
+                        android:textColor="#FFFFFF" android:textSize="20sp"
+                        android:backgroundTint="#252540" android:layout_margin="4dp"/>
+                    <Button android:id="@+id/keyValider"
+                        android:layout_width="0dp" android:layout_height="60dp"
+                        android:layout_weight="1" android:text="OK"
+                        android:textColor="#00E676" android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="#001A0A" android:layout_margin="4dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ===== CONFIGURATION IP ===== -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30dp"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#1A1A2E"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/editIP"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="IP ESP32 ex: 192.168.1.45"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#444466"
+                    android:background="@android:color/transparent"
+                    android:inputType="text"
+                    android:textSize="13sp"/>
+
+                <Button
+                    android:id="@+id/btnConnectIP"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CONNECTER"
+                    android:textColor="#00B0FF"
+                    android:backgroundTint="#001020"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>
