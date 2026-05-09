@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "Deyae Boudiyar",
+    "wokwi-gateway": true,
+  "editor": "wokwi",
+  
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 33.64, "attrs": {} },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -101.6,
+      "left": -64.98,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": 193.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -138, "left": 51.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 323.2,
+      "left": 34.4,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -357.2,
+      "left": 264.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 209.2,
+      "left": -364.8,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -62.4,
+      "left": 37.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+    
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.2", "black", [ "v9.6", "h162.94", "v28.8" ] ],
+    [ "esp:2", "pir1:OUT", "green", [ "h48", "v-153.6", "h-201.6" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v259.2", "h-240", "v-38.4" ] ],
+    [ "bz1:2", "esp:14", "green", [ "v268.8", "h-240.4", "v-38.4" ] ],
+    [ "r1:1", "led1:C", "green", [ "h0" ] ],
+    [ "lcd1:VCC", "esp:3V3", "red", [ "h-134.4", "v-326.3" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-124.8", "v-192" ] ],
+    [ "lcd1:SDA", "esp:25", "green", [ "h-96", "v-278.2" ] ],
+    [ "lcd1:SCL", "esp:26", "green", [ "h-76.8", "v-258.9" ] ],
+    [ "keypad1:R2", "esp:22", "orange", [ "v0" ] ],
+    [ "keypad1:R3", "esp:21", "orange", [ "v0" ] ],
+    [ "keypad1:R4", "esp:19", "orange", [ "v0" ] ],
+    [ "keypad1:R1", "esp:23", "orange", [ "v0" ] ],
+    [ "keypad1:C1", "esp:18", "cyan", [ "v0" ] ],
+    [ "keypad1:C2", "esp:5", "cyan", [ "v0" ] ],
+    [ "keypad1:C3", "esp:17", "cyan", [ "v0" ] ],
+    [ "keypad1:C4", "esp:16", "cyan", [ "v0" ] ],
+    [ "servo1:V+", "esp:5V", "#8f4814", [ "h204.4", "v-68.1" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h194.8", "v-96.8" ] ],
+    [ "servo1:PWM", "esp:13", "orange", [ "h166", "v-87.4" ] ],
+    [ "r1:2", "esp:GND.2", "green", [ "h86.4", "v46.8" ] ],
+    [
+      "led1:A",
+      "esp:27",
+      "green",
+      [ "v19.2", "h19.2", "v-67.2", "h-57.6", "v134.4", "h-38.4", "v76.8" ]
+    ]
+  ],
+  "dependencies": {}
+}
